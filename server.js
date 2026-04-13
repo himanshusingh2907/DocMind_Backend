@@ -11,7 +11,7 @@ dotenv.config();
 
 const app=express();
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://doc-mind-frontend.vercel.app'],
+  origin: true,
   credentials: true,
 }))
 app.use(express.json());

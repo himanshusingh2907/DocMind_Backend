@@ -9,7 +9,7 @@ const register = async (req, res) => {
 
     if (!result.success) {
       return res.status(400).json({
-        message: "User fields are not valid",
+        message: result.error.issues[0].message,
         errors: result.error.issues,
       });
     }
@@ -66,7 +66,7 @@ const login = async (req, res) => {
 
     if (!result.success) {
       return res.status(400).json({
-        message: "User fields are not valid",
+        message: result.error.issues[0].message,
         errors: result.error.issues,
       });
     }
