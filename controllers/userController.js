@@ -36,15 +36,15 @@ const register = async (req, res) => {
    const refreshToken=generateRefeshToken(user);
    res.cookie("accessToken",accessToken,{
     httpOnly:true,
-    secure:false,
-    sameSite:"lax",
+    secure:true,
+    sameSite:"none",
     maxAge:15*60*1000
 
    })
    res.cookie("refreshToken",refreshToken,{
     httpOnly:true,
-    secure:false,
-    sameSite:"lax",
+    secure:true,
+    sameSite:"none",
     maxAge:7*24*60*60*1000
    })
    return res.status(201).json({
@@ -93,15 +93,15 @@ const login = async (req, res) => {
    const refreshToken=generateRefeshToken(userExist);
    res.cookie("accessToken",accessToken,{
     httpOnly:true,
-    secure:false,
-    sameSite:"lax",
+    secure:true,
+    sameSite:"none",
     maxAge:15*60*1000
 
    })
    res.cookie("refreshToken",refreshToken,{
     httpOnly:true,
-    secure:false,
-    sameSite:"lax",
+    secure:true,
+    sameSite:"none",
     maxAge:7*24*60*60*1000
    })
    return res.status(201).json({
